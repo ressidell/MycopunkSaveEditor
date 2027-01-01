@@ -1,0 +1,29 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <!-- .NET 8.0 supports BinaryFormatter with the flag below; .NET 9+ removed it from the core runtime -->
+    <TargetFramework>net11.0</TargetFramework>
+    <EnableUnsafeBinaryFormatterSerialization>true</EnableUnsafeBinaryFormatterSerialization>
+    <Nullable>disable</Nullable>
+    <UserHome>$([System.Environment]::GetFolderPath(SpecialFolder.UserProfile))</UserHome>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Reference the game's DLLs directly so BinaryFormatter resolves PlayerData -->
+    <Reference Include="Assembly-CSharp">
+      <HintPath>$(UserHome)/Disk/SteamLibrary/steamapps/common/Mycopunk/Mycopunk_Data/Managed/Assembly-CSharp.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine">
+      <HintPath>$(UserHome)/Disk/SteamLibrary/steamapps/common/Mycopunk/Mycopunk_Data/Managed/UnityEngine.dll</HintPath>
+    </Reference>
+    <Reference Include="UnityEngine.CoreModule">
+      <HintPath>$(UserHome)/Disk/SteamLibrary/steamapps/common/Mycopunk/Mycopunk_Data/Managed/UnityEngine.CoreModule.dll</HintPath>
+    </Reference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="System.Runtime.Serialization.Formatters" Version="11.0.1" />
+  </ItemGroup>
+
+</Project>
