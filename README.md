@@ -12,9 +12,15 @@ Download repo
 
 Extract to a folder
 
+Edit the "profileDir" in the Program.cs to point to the Mycopunk Profiles folder
+
+Edit the assembly reference paths in MycopunkSaveEditor.csproj point to valid game dlls
+
 Open command line in the folder
 
 Execute `dotnet run`
+
+
 
 
 
